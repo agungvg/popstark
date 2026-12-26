@@ -1,0 +1,6 @@
+{
+  "name": "popstark",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test tests/game.test.mjs", "evidence": "node scripts/evidence.mjs" }
+}

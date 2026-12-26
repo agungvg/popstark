@@ -1,0 +1,39 @@
+{
+  "rpc": "https://starknet-sepolia-rpc.publicnode.com",
+  "chainId": "0x534e5f5345504f4c4941",
+  "chain": "SN_SEPOLIA",
+  "blockNumber": 20197406,
+  "blockHash": "0x32621f0cf6b62555cd58a267f57b6b1888e922739397077f1193c776a528659",
+  "status": "ACCEPTED_ON_L2",
+  "starknetVersion": "0.14.4",
+  "txCount": 2,
+  "derivedSeed": "0xf3df0722",
+  "roundSpawns": 84,
+  "firstSpawns": [
+    {
+      "atMs": 350,
+      "x": 0.8198127047717572,
+      "size": 80,
+      "type": "bomb",
+      "speed": 99.89047876326367,
+      "wobble": 4.166274697904202
+    },
+    {
+      "atMs": 994,
+      "x": 0.26465572863817216,
+      "size": 61,
+      "type": "pop",
+      "speed": 81.97600485524163,
+      "wobble": 5.5971010972926525
+    },
+    {
+      "atMs": 1704,
+      "x": 0.5203676426038146,
+      "size": 85,
+      "type": "pop",
+      "speed": 71.3216674013529,
+      "wobble": 2.43610950775074
+    }
+  ],
+  "fetchedAt": "2026-12-26T00:37:56.759Z"
+}

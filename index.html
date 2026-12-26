@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PopStark — pop bubbles, prove it on Starknet</title>
+<meta name="description" content="A 45-second bubble-pop arcade where every round is seeded by a real Starknet Sepolia block hash. Play free, get a verifiable score card.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack">
+  <span>POP BUBBLES</span><i>✦</i><span>SEEDED BY A REAL STARKNET BLOCK</span><i>✦</i><span>45 SECONDS</span><i>✦</i><span>NO WALLET TO PLAY</span><i>✦</i><span>VERIFIABLE SCORE CARD</span><i>✦</i>
+  <span>POP BUBBLES</span><i>✦</i><span>SEEDED BY A REAL STARKNET BLOCK</span><i>✦</i><span>45 SECONDS</span><i>✦</i><span>NO WALLET TO PLAY</span><i>✦</i><span>VERIFIABLE SCORE CARD</span><i>✦</i>
+</div></div>
+
+<header class="top">
+  <a class="brand" href="#"><img src="assets/logo.svg" alt="" width="44" height="44"><strong>PopStark</strong></a>
+  <div class="chain-pill" id="chainPill" title="Live read from Starknet Sepolia public RPC">
+    <span class="dot" id="chainDot"></span><span id="chainText">connecting to Starknet Sepolia…</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">A tiny arcade with a receipt</p>
+      <h1>Pop bubbles.<br><span class="hl">Prove it</span> on Starknet.</h1>
+      <p class="lede">Every round is seeded by the hash of a real Starknet Sepolia block — so the bubble schedule is public, replayable, and impossible to quietly re-roll. You bring the reflexes. The chain brings the dice.</p>
+      <div class="hero-actions">
+        <button class="btn btn-big" id="playBtn">▶ Play a block round</button>
+        <a class="btn btn-ghost" href="#how">How proof works</a>
+      </div>
+      <ul class="legend">
+        <li><span class="chip chip-pop"></span> Pop <b>+10</b></li>
+        <li><span class="chip chip-gold"></span> Gold <b>+50</b></li>
+        <li><span class="chip chip-time"></span> Clock <b>+3s</b></li>
+        <li><span class="chip chip-bomb"></span> Bomb <b>−30, combo dies</b></li>
+      </ul>
+    </div>
+
+    <div class="cabinet" id="cabinet">
+      <div class="cabinet-head">
+        <div class="stat"><label>Score</label><strong id="score">0</strong></div>
+        <div class="stat"><label>Combo</label><strong id="combo">×1</strong></div>
+        <div class="stat"><label>Time</label><strong id="time">45.0</strong></div>
+      </div>
+      <div class="timebar"><div id="timeFill"></div></div>
+      <div class="arena-wrap">
+        <canvas id="arena" width="640" height="520" aria-label="PopStark game arena"></canvas>
+        <div class="overlay" id="overlay">
+          <img src="assets/logo.svg" alt="" width="84" height="84" class="overlay-logo">
+          <h2 id="overlayTitle">Ready?</h2>
+          <p id="overlayText">We fetch the latest Sepolia block, seed the bubbles from its hash, and start the clock.</p>
+          <button class="btn btn-big" id="overlayBtn">Fetch block &amp; play</button>
+          <p class="overlay-note" id="overlayNote">Free · no wallet · no sign-up</p>
+        </div>
+      </div>
+      <div class="cabinet-foot">
+        <span id="seedLine">seed: —</span>
+        <span id="bestLine">best: —</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof" id="proofCard" hidden>
+    <div class="proof-inner">
+      <p class="kicker">Your score card</p>
+      <h2 id="proofRank">—</h2>
+      <div class="proof-grid">
+        <div><label>Score</label><strong id="proofScore">0</strong></div>
+        <div><label>Pops</label><strong id="proofPops">0</strong></div>
+        <div><label>Best combo</label><strong id="proofCombo">0</strong></div>
+        <div><label>Block</label><strong id="proofBlock">—</strong></div>
+      </div>
+      <p class="mono" id="proofHash">—</p>
+      <p class="proof-note">Anyone can re-derive this round: fetch that block, seed the schedule, replay it. The card hash below binds score + block together.</p>
+      <p class="mono small" id="proofDigest">—</p>
+      <div class="hero-actions">
+        <button class="btn" id="downloadBtn">Download card PNG</button>
+        <button class="btn btn-ghost" id="againBtn">Play next block</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <h2>How the proof works</h2>
+    <div class="steps">
+      <article><span>1</span><h3>Chain rolls the dice</h3><p>We read the latest Starknet Sepolia block over public JSON-RPC (<code>starknet_blockNumber</code> + <code>starknet_getBlockWithTxHashes</code>). No wallet, no signature, no fee.</p></article>
+      <article><span>2</span><h3>Hash seeds the round</h3><p>The block hash is folded into a seed that deterministically generates every bubble — type, timing, size, speed. Same block, same round, for everyone.</p></article>
+      <article><span>3</span><h3>Score card you can check</h3><p>Your result is hashed together with the block number and hash. Share the card; a skeptic replays the schedule and verifies the digest in seconds.</p></article>
+      <article><span>4</span><h3>Next: on-chain registry</h3><p>Milestone 1 of our seed plan deploys a Cairo score-registry on Sepolia so cards can be anchored with account-abstraction session keys — one tap, no seed-phrase theatre.</p></article>
+    </div>
+  </section>
+
+  <section class="board">
+    <h2>Local legends <small>(this device)</small></h2>
+    <ol id="leaderboard"><li class="empty">No rounds yet — your first pop writes history.</li></ol>
+  </section>
+
+  <section class="roadmap">
+    <h2>Seed roadmap — 3 months</h2>
+    <div class="steps">
+      <article><span>M1</span><h3>Anchor it</h3><p>Cairo score registry on Sepolia, Argent/Braavos connect, session-key score submission, anti-replay checks.</p></article>
+      <article><span>M2</span><h3>Make it social</h3><p>Daily Block tournament (one seed for the whole planet), share cards, streaks, friend challenges by link.</p></article>
+      <article><span>M3</span><h3>Mainnet beta</h3><p>Mainnet registry, sponsored fees for first submission, community tournament kit, public metrics dashboard.</p></article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>PopStark</strong> — MVP built for the Starknet Foundation Seed Grant. Live reads from Starknet Sepolia; score registry contract is drafted, not yet deployed (see repo docs for honest status).</p>
+  <p class="mono small" id="footChain">rpc: starknet-sepolia-rpc.publicnode.com</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
