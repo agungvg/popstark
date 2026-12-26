@@ -12,7 +12,7 @@ STRK, rolling applications). Grant draft: [`docs/GRANT_DRAFT.md`](docs/GRANT_DRA
 
 ## Play
 
-Open the deployed site, hit **Fetch block & play**. The app reads the latest
+Open https://agungvg.github.io/popstark/, hit **Fetch block & play**. The app reads the latest
 Sepolia block over public JSON-RPC, derives the round seed from its hash, and
 starts the clock.
 

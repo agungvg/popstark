@@ -97,8 +97,8 @@ and commit to the weekly public updates in M2.]
 
 ## Links
 
-- Demo: DEMO_URL
-- Repo: REPO_URL
+- Demo: https://agungvg.github.io/popstark/
+- Repo: https://github.com/agungvg/popstark
 - Video: video/popstark-demo.mp4 (in repo)
 - Evidence: docs/EVIDENCE.md
 
